@@ -189,7 +189,7 @@ const server=http.createServer(async(req,res)=>{
     if(req.method!=='GET'&&req.method!=='HEAD'){fail(res,405,'Method not allowed.');return;}
     let pathname=decodeURIComponent(url.pathname);if(pathname==='/')pathname='/index.html';const filename=path.resolve(root,'.'+pathname);if(!filename.startsWith(root+path.sep)&&filename!==root){fail(res,403,'Forbidden.');return;}
     if(!fs.existsSync(filename)||!fs.statSync(filename).isFile()){fail(res,404,'Not found.');return;}
-    const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.txt':'text/plain; charset=utf-8'};
+    const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.wasm':'application/wasm','.txt':'text/plain; charset=utf-8'};
     res.writeHead(200,{'content-type':types[path.extname(filename)]||'application/octet-stream','cache-control':'no-cache'});if(req.method==='HEAD'){res.end();return;}fs.createReadStream(filename).pipe(res);
   }catch(e){if(!res.headersSent)fail(res,400,e instanceof SyntaxError?'Invalid JSON request.':e.message);else res.destroy();}
 });

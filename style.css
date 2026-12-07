@@ -30,6 +30,7 @@
 .orientation-option:hover{border-color:#b18a66}
 .orientation-option.active{border-color:#9d6e48;background:#f5eee4;box-shadow:0 0 0 2px #9d6e4817}
 .piece.drag-source{opacity:.14;transform:scale(.9)}
+.piece.bot-moving{position:relative;z-index:5}
 .drag-ghost{position:fixed;z-index:9999;display:grid;place-items:center;margin:0;pointer-events:none;cursor:grabbing;transform:scale(1.12) rotate(-3deg);filter:drop-shadow(0 9px 7px #130b08a6);transition:none}
 @media(max-width:600px){.inner-screen .topbar{padding:0 18px}.orientation-options{grid-template-columns:1fr 1fr}}
 /* Coordinated walnut panels; the deep gameplay canvas and chessboard colors stay unchanged. */
@@ -86,6 +87,33 @@
 .online-screen .topbar{border-color:#513a29}
 .online-screen .wordmark,.online-screen .text-button{color:#f4e8d7}
 .online-screen .wordmark i{color:#d1a578}
+.bot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
+.bot-card{min-height:178px;padding:17px;border:1px solid #e7ddcf;border-radius:8px;background:#fffdf8;box-shadow:0 3px 12px #34261b08;display:flex;flex-direction:column;color:var(--ink);transition:transform .16s,box-shadow .16s,border-color .16s}
+.bot-card:hover{transform:translateY(-2px);border-color:#bd9a78;box-shadow:0 9px 22px #34261b10}
+.bot-card-top{display:flex;align-items:center;gap:12px}
+.bot-avatar{width:46px;height:46px;border:1px solid #8b694a;border-radius:50%;display:grid;place-items:center;background:#6d4932;color:#f2e4d0;font-size:27px;flex:none;box-shadow:inset 0 1px #ffffff14}
+.bot-avatar>span{filter:sepia(.9) saturate(.8)}
+.bot-card-name{font:600 17px Georgia,serif}
+.bot-rating{margin:14px 0 13px;color:#88796a;font-size:12px}
+.bot-rating b{color:#755137;font-size:15px;font-weight:700}
+.bot-card .outline-button{width:100%;margin-top:auto;min-height:38px}
+.bot-selected-card{display:flex;align-items:center;gap:15px;max-width:480px;margin:0 auto 20px;padding:16px 18px;border:1px solid #e7ddcf;border-radius:8px;background:#fffdf8}
+.bot-selected-card .bot-avatar{width:56px;height:56px;font-size:32px}
+.bot-selected-name{font:600 19px Georgia,serif}
+.bot-selected-rating{margin-top:5px;color:#897e72;font-size:13px}
+.bot-color-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:480px;margin:0 auto 18px}
+.bot-color-option{display:flex;align-items:center;gap:13px;text-align:left;padding:14px 16px;min-height:73px;border:1px solid #e7ddcf;border-radius:7px;background:#fffdf8;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.bot-color-option.selected{border-color:#93633f;box-shadow:0 0 0 3px #93633f16}
+.color-piece{font-size:31px;color:#c29e73}
+.dark-piece{color:#49372a}
+.bot-color-option b,.bot-color-option small{display:block}
+.bot-color-option b{font-size:13px}
+.bot-color-option small{margin-top:4px;color:#897e72;font-size:11px}
+.bot-start-button{display:flex;align-items:center;justify-content:space-between;width:min(480px,100%);margin:0 auto}
+.bot-engine-status{min-height:20px;margin:12px auto 0;text-align:center;color:#897e72;font-size:12px}
+.bot-engine-status.error{color:#9d493d}
+.game-player-sub .bot-elo{margin-left:4px;color:#c9a177;font-weight:700}
+@media(max-width:600px){.bot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.bot-card{min-height:162px;padding:13px}.bot-card-name{font-size:15px}.bot-rating{margin:11px 0}.bot-color-options{gap:8px}.bot-color-option{padding:11px 9px;gap:8px}}
 .online-screen .eyebrow{color:#c3a181}
 .online-screen .intro{color:#d2bfa9}
 .online-screen .selection-wrap{max-width:760px}

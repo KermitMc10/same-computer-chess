@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#211811">
-  <title>Same Computer Chess — Local &amp; Online Chess</title>
-  <meta name="description" content="Same Computer Chess is a friendly local and online chess game for two players." />
+  <title>Same Computer Chess — Local, Online &amp; Bot Chess</title>
+  <meta name="description" content="Same Computer Chess is a friendly local, online, and bot chess game for two players." />
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main id="app">
     <section id="home" class="screen home-screen">
       <div class="home-brand"><span class="brand-mark">♞</span><span>Same Computer Chess</span></div>
-      <div class="home-center"><div class="eyebrow">A LITTLE FRIENDLY COMPETITION</div><h1>Make your<br><em>next move.</em></h1><p>A chess table for two. Right here, at home.</p><div class="home-play-options"><button id="play" class="primary-button">LOCAL <span>→</span></button><button id="online-open" class="primary-button">ONLINE <span>→</span></button></div></div>
+      <div class="home-center"><div class="eyebrow">A LITTLE FRIENDLY COMPETITION</div><h1>Make your<br><em>next move.</em></h1><p>A chess table for two. Right here, at home.</p><div class="home-play-options"><button id="play" class="primary-button">LOCAL <span>→</span></button><button id="online-open" class="primary-button">ONLINE <span>→</span></button><button id="bots-open" class="primary-button">BOTS <span>→</span></button></div></div>
       <div class="home-footer"><span>EST. AT YOUR TABLE</span><span>♙ &nbsp; TAKE YOUR TIME</span></div>
     </section>
     <section id="players" class="screen inner-screen hidden">
@@ -46,18 +46,26 @@
       </div>
       <div id="online-error" class="online-state online-view hidden" role="alert"><div class="eyebrow">ONLINE PLAY</div><h1 id="online-error-title">Can’t connect</h1><p id="online-error-copy" class="intro"></p><button id="online-error-back" class="outline-button">Back to online play</button></div>
     </section>
+    <section id="bots" class="screen inner-screen bots-screen hidden">
+      <header class="topbar"><button class="wordmark" data-go-home><span>♞</span> Same Computer Chess</button><button id="bots-back" class="text-button">← <span>Main menu</span></button></header>
+      <div class="selection-wrap bots-wrap"><div class="eyebrow">PLAY AGAINST THE COMPUTER</div><h1>Choose your opponent</h1><p class="intro">Pick a playing strength, from first steps to grandmaster.</p><div id="bot-grid" class="bot-grid"></div></div>
+    </section>
+    <section id="bot-setup" class="screen inner-screen hidden">
+      <header class="topbar"><button class="wordmark" data-go-home><span>♞</span> Same Computer Chess</button><button id="bot-setup-back" class="text-button">← <span>All bots</span></button></header>
+      <div class="selection-wrap bot-setup-wrap"><div class="eyebrow">YOUR NEXT MATCH</div><h1>Choose your color</h1><p class="intro">Pick White to move first, or Black to let the bot open.</p><div id="bot-selected-card" class="bot-selected-card"></div><div id="bot-color-options" class="bot-color-options"><button type="button" class="bot-color-option selected" data-bot-color="w"><span class="color-piece">♙</span><span><b>Play as White</b><small>You move first</small></span></button><button type="button" class="bot-color-option" data-bot-color="b"><span class="color-piece dark-piece">♟</span><span><b>Play as Black</b><small>The bot moves first</small></span></button></div><button id="start-bot-game" class="primary-button bot-start-button">Start game <span>→</span></button><p id="bot-engine-status" class="bot-engine-status" aria-live="polite"></p></div>
+    </section>
     <section id="game" class="screen game-screen hidden">
       <header class="game-header"><button class="wordmark" data-go-home><span>♞</span> Same Computer Chess</button><div class="game-header-actions"><button id="settings-toggle" class="icon-button" title="Settings" aria-label="Settings">⚙</button></div></header><div id="online-status" class="online-game-status hidden" aria-live="polite"></div>
       <div class="game-layout"><aside class="player-rail"><div id="opponent-card" class="game-player"></div><div class="rail-divider"><span>VS</span></div><div id="current-card" class="game-player"></div><div id="turn-pill" class="turn-pill"></div><div class="material-card"><div class="eyebrow">MATERIAL EDGE</div><div id="material" class="material-line">Even <span>0</span></div><div class="material-note">Pieces captured this game</div></div></aside>
         <section class="board-column"><div class="board-caption"><div><span class="eyebrow">THE MATCH</span><span id="match-names" class="match-names"></span></div><button id="flip-board" class="subtle-button" title="Flip board">↻ <span>Flip</span></button></div><div class="board-frame"><div id="board-stage" class="board-stage"><div id="board" class="board" aria-label="Chess board"></div></div></div><div class="board-foot"><span id="game-status">White to move</span><span id="move-count">MOVE 01</span></div>
-          <div class="game-actions"><button id="new-game" class="outline-button">＋ New game</button><button id="restart-game" class="subtle-button">↺ Restart</button><button id="leave-game" class="subtle-button">← Menu</button></div>
+          <div class="game-actions"><button id="new-game" class="outline-button">＋ New game</button><button id="restart-game" class="subtle-button">↺ Restart</button><button id="bot-resign" class="subtle-button hidden">⚑ Resign</button><button id="leave-game" class="subtle-button">← Menu</button></div>
         </section>
         <aside class="move-rail"><div class="moves-heading"><div class="eyebrow">THE SCORECARD</div><span>Move history</span></div><div id="move-list" class="move-list"><div class="move-empty">The first move is yours.</div></div><div class="move-hint">No rush. The game is yours to enjoy.</div></aside>
       </div>
       <div id="settings-panel" class="settings-panel hidden"><div class="settings-top"><div><div class="eyebrow">YOUR TABLE</div><h2>Settings</h2></div><button id="settings-close" class="icon-button" aria-label="Close settings">×</button></div><div class="eyebrow theme-label">BOARD TYPE</div><div id="theme-options" class="theme-options"></div><div class="eyebrow theme-label">BOARD LAYOUT</div><div id="layout-options" class="orientation-options"><button type="button" class="layout-option" data-layout="vertical">Vertical</button><button type="button" class="layout-option" data-layout="horizontal">Horizontal</button></div><div class="eyebrow orientation-label">BOARD ORIENTATION</div><div id="orientation-options" class="orientation-options"><button type="button" class="orientation-option" data-orientation="normal">Normal<span>White at the bottom</span></button><button type="button" class="orientation-option" data-orientation="flipped">Flipped<span>Black at the bottom</span></button></div></div>
       <div id="promotion-modal" class="modal-backdrop hidden"><div class="modal promotion-modal"><div class="eyebrow">A PAWN HAS REACHED THE END</div><h2>Choose its new piece</h2><div id="promotion-options" class="promotion-options"></div></div></div>
       <div id="gameover-modal" class="modal-backdrop hidden"><div class="modal gameover-modal"><div class="eyebrow">THE GAME IS COMPLETE</div><div id="result-icon" class="result-icon">♛</div><h2 id="result-title">Checkmate</h2><p id="result-copy"></p><div class="modal-actions"><button id="result-menu" class="outline-button">Main menu</button><button id="result-new" class="primary-button">New game <span>→</span></button></div></div></div>
-      <div id="confirm-modal" class="modal-backdrop hidden"><div class="modal"><div class="eyebrow">START OVER</div><h2>Restart this game?</h2><p class="confirm-copy">The current match will be abandoned and won’t count toward either player’s statistics.</p><div class="modal-actions"><button id="confirm-cancel" class="outline-button">Keep playing</button><button id="confirm-restart" class="primary-button">Restart game</button></div></div></div>
+      <div id="confirm-modal" class="modal-backdrop hidden"><div class="modal"><div class="eyebrow">START OVER</div><h2 id="confirm-title">Restart this game?</h2><p id="confirm-copy" class="confirm-copy">The current match will be abandoned and won’t count toward either player’s statistics.</p><div class="modal-actions"><button id="confirm-cancel" class="outline-button">Keep playing</button><button id="confirm-restart" class="primary-button">Restart game</button></div></div></div>
     </section>
   </main>
   <script src="app.js"></script>
