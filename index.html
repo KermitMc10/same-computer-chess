@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#211811">
+  <title>Same Computer Chess — Local &amp; Online Chess</title>
+  <meta name="description" content="Same Computer Chess is a friendly local and online chess game for two players." />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="home" class="screen home-screen">
+      <div class="home-brand"><span class="brand-mark">♞</span><span>Same Computer Chess</span></div>
+      <div class="home-center"><div class="eyebrow">A LITTLE FRIENDLY COMPETITION</div><h1>Make your<br><em>next move.</em></h1><p>A chess table for two. Right here, at home.</p><div class="home-play-options"><button id="play" class="primary-button">LOCAL <span>→</span></button><button id="online-open" class="primary-button">ONLINE <span>→</span></button></div></div>
+      <div class="home-footer"><span>EST. AT YOUR TABLE</span><span>♙ &nbsp; TAKE YOUR TIME</span></div>
+    </section>
+    <section id="players" class="screen inner-screen hidden">
+      <header class="topbar"><button class="wordmark" data-go-home><span>♞</span> Same Computer Chess</button><button class="text-button" data-go-home>← <span>Back</span></button></header>
+      <div class="selection-wrap"><div class="eyebrow">YOUR CHESS CLUB</div><h1>Who’s at the table?</h1><p class="intro">Choose two players for a game together.</p>
+        <div id="player-list" class="player-list"></div><div class="selection-actions"><button id="add-player" class="outline-button">＋ &nbsp; Add a player</button><button id="start-game" class="primary-button" disabled>Choose two players <span>→</span></button></div>
+      </div>
+      <div id="player-modal" class="modal-backdrop hidden"><form id="player-form" class="modal"><button type="button" class="modal-close" aria-label="Close">×</button><div class="eyebrow">A NEW MEMBER</div><h2 id="modal-title">Add a player</h2><label for="player-name">Name</label><input id="player-name" maxlength="24" placeholder="e.g. Emma" required><label>Choose an avatar</label><div id="avatar-options" class="avatar-options"></div><input id="edit-player-id" type="hidden"><div class="modal-actions"><button type="button" class="outline-button modal-cancel">Cancel</button><button class="primary-button">Save player <span>→</span></button></div></form></div>
+    </section>
+    <section id="online" class="screen inner-screen online-screen hidden">
+      <header class="topbar"><button class="wordmark" data-online-home><span>♞</span> Same Computer Chess</button><button id="online-back" class="text-button">← <span>Main menu</span></button></header>
+      <div id="online-home" class="selection-wrap online-view">
+        <div class="eyebrow">PLAY OVER THE INTERNET</div><h1>Play online</h1><p class="intro">Find a player or invite someone to your table.</p>
+        <div class="online-choice-list"><button id="random-open" class="online-choice"><span>RANDOM</span><small>Find another player who is waiting</small><b>→</b></button><button id="invite-open" class="online-choice"><span>INVITE</span><small>Play a friend using a private link</small><b>→</b></button></div>
+        <p id="online-service-note" class="online-service-note">Online play connects through the website’s multiplayer server.</p>
+      </div>
+      <div id="online-profile-select" class="selection-wrap online-view hidden">
+        <div class="eyebrow" id="online-select-eyebrow">ONLINE PLAYER</div><h1 id="online-select-title">Who will play?</h1><p class="intro">Choose one of your saved players.</p>
+        <div id="online-player-list" class="player-list"></div>
+        <div class="selection-actions"><button id="online-select-cancel" class="outline-button">← Back</button><button id="online-player-continue" class="primary-button" disabled>Continue <span>→</span></button></div>
+        <button id="online-add-profile" class="text-button online-add-profile hidden">＋ Add a player profile</button>
+      </div>
+      <div id="online-searching" class="online-state online-view hidden" aria-live="polite">
+        <div class="eyebrow">RANDOM MATCHMAKING</div><div class="search-spinner" aria-hidden="true"></div><h1>Searching for Opponent...</h1><p class="intro">We’ll connect you as soon as another player is ready.</p><div id="searching-player" class="online-profile-chip"></div><div id="searching-status" class="online-status">Connecting to the match service…</div><button id="cancel-search" class="outline-button">Cancel</button>
+      </div>
+      <div id="online-invite-wait" class="selection-wrap online-view hidden" aria-live="polite">
+        <div class="eyebrow">PRIVATE MATCH</div><h1>Invite a Friend</h1><p class="intro">Share this unique link with the person you want to play.</p><div id="invite-owner-player" class="online-profile-chip"></div><label class="invite-link-label" for="invite-link">INVITATION URL</label><div class="invite-link-row"><input id="invite-link" readonly><button id="copy-invite" class="outline-button">Copy link</button></div><div class="online-status"><span class="status-dot"></span><span id="invite-wait-status">Waiting for opponent</span></div><button id="cancel-invite" class="outline-button">Cancel invitation</button>
+      </div>
+      <div id="online-incoming" class="selection-wrap online-view hidden">
+        <div class="eyebrow">YOU’RE INVITED</div><h1>Join a chess match</h1><p class="intro">Choose one of your saved players to accept this invitation.</p><div id="incoming-player" class="online-profile-chip"></div><div id="incoming-player-list" class="player-list"></div><button id="incoming-add-profile" class="text-button online-add-profile hidden">＋ Add a player profile</button><div class="selection-actions"><button id="incoming-cancel" class="outline-button">Main menu</button><button id="accept-invite" class="primary-button" disabled>Accept invitation <span>→</span></button></div>
+      </div>
+      <div id="online-error" class="online-state online-view hidden" role="alert"><div class="eyebrow">ONLINE PLAY</div><h1 id="online-error-title">Can’t connect</h1><p id="online-error-copy" class="intro"></p><button id="online-error-back" class="outline-button">Back to online play</button></div>
+    </section>
+    <section id="game" class="screen game-screen hidden">
+      <header class="game-header"><button class="wordmark" data-go-home><span>♞</span> Same Computer Chess</button><div class="game-header-actions"><button id="settings-toggle" class="icon-button" title="Settings" aria-label="Settings">⚙</button></div></header><div id="online-status" class="online-game-status hidden" aria-live="polite"></div>
+      <div class="game-layout"><aside class="player-rail"><div id="opponent-card" class="game-player"></div><div class="rail-divider"><span>VS</span></div><div id="current-card" class="game-player"></div><div id="turn-pill" class="turn-pill"></div><div class="material-card"><div class="eyebrow">MATERIAL EDGE</div><div id="material" class="material-line">Even <span>0</span></div><div class="material-note">Pieces captured this game</div></div></aside>
+        <section class="board-column"><div class="board-caption"><div><span class="eyebrow">THE MATCH</span><span id="match-names" class="match-names"></span></div><button id="flip-board" class="subtle-button" title="Flip board">↻ <span>Flip</span></button></div><div class="board-frame"><div id="board-stage" class="board-stage"><div id="board" class="board" aria-label="Chess board"></div></div></div><div class="board-foot"><span id="game-status">White to move</span><span id="move-count">MOVE 01</span></div>
+          <div class="game-actions"><button id="new-game" class="outline-button">＋ New game</button><button id="restart-game" class="subtle-button">↺ Restart</button><button id="leave-game" class="subtle-button">← Menu</button></div>
+        </section>
+        <aside class="move-rail"><div class="moves-heading"><div class="eyebrow">THE SCORECARD</div><span>Move history</span></div><div id="move-list" class="move-list"><div class="move-empty">The first move is yours.</div></div><div class="move-hint">No rush. The game is yours to enjoy.</div></aside>
+      </div>
+      <div id="settings-panel" class="settings-panel hidden"><div class="settings-top"><div><div class="eyebrow">YOUR TABLE</div><h2>Settings</h2></div><button id="settings-close" class="icon-button" aria-label="Close settings">×</button></div><div class="eyebrow theme-label">BOARD TYPE</div><div id="theme-options" class="theme-options"></div><div class="eyebrow theme-label">BOARD LAYOUT</div><div id="layout-options" class="orientation-options"><button type="button" class="layout-option" data-layout="vertical">Vertical</button><button type="button" class="layout-option" data-layout="horizontal">Horizontal</button></div><div class="eyebrow orientation-label">BOARD ORIENTATION</div><div id="orientation-options" class="orientation-options"><button type="button" class="orientation-option" data-orientation="normal">Normal<span>White at the bottom</span></button><button type="button" class="orientation-option" data-orientation="flipped">Flipped<span>Black at the bottom</span></button></div></div>
+      <div id="promotion-modal" class="modal-backdrop hidden"><div class="modal promotion-modal"><div class="eyebrow">A PAWN HAS REACHED THE END</div><h2>Choose its new piece</h2><div id="promotion-options" class="promotion-options"></div></div></div>
+      <div id="gameover-modal" class="modal-backdrop hidden"><div class="modal gameover-modal"><div class="eyebrow">THE GAME IS COMPLETE</div><div id="result-icon" class="result-icon">♛</div><h2 id="result-title">Checkmate</h2><p id="result-copy"></p><div class="modal-actions"><button id="result-menu" class="outline-button">Main menu</button><button id="result-new" class="primary-button">New game <span>→</span></button></div></div></div>
+      <div id="confirm-modal" class="modal-backdrop hidden"><div class="modal"><div class="eyebrow">START OVER</div><h2>Restart this game?</h2><p class="confirm-copy">The current match will be abandoned and won’t count toward either player’s statistics.</p><div class="modal-actions"><button id="confirm-cancel" class="outline-button">Keep playing</button><button id="confirm-restart" class="primary-button">Restart game</button></div></div></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
